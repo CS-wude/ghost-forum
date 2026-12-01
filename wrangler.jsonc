@@ -1,0 +1,59 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ghost-forum-api",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    "MODE": "local",
+    "SITE_URL": "http://127.0.0.1:5173/",
+    "ALLOWED_ORIGINS": "http://127.0.0.1:5173,http://127.0.0.1:5174",
+    "TURNSTILE_HOSTNAME": "127.0.0.1",
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ghost-forum-local",
+      "database_id": "00000000-0000-0000-0000-000000000001",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "env": {
+    "preview": {
+      "name": "ghost-forum-api-preview",
+      "vars": {
+        "MODE": "production",
+        "SITE_URL": "https://REPLACE_PREVIEW_SITE/",
+        "ALLOWED_ORIGINS": "https://REPLACE_PREVIEW_SITE",
+        "TURNSTILE_HOSTNAME": "REPLACE_PREVIEW_SITE",
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "ghost-forum-preview",
+          "database_id": "83eeea80-6a8b-453a-9b93-794c2e020dfa",
+          "migrations_dir": "migrations",
+        },
+      ],
+    },
+    "production": {
+      "name": "ghost-forum-api",
+      "vars": {
+        "MODE": "production",
+        "SITE_URL": "https://cs-wude.github.io/ghost-forum/",
+        "ALLOWED_ORIGINS": "https://cs-wude.github.io",
+        "TURNSTILE_HOSTNAME": "cs-wude.github.io",
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "ghost-forum-production",
+          "database_id": "79652e5e-9036-4855-afaf-6ac3ef496885",
+          "migrations_dir": "migrations",
+        },
+      ],
+      "triggers": {
+        "crons": ["17 3 * * *"],
+      },
+    },
+  },
+}

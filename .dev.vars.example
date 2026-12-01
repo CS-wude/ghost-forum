@@ -1,0 +1,5 @@
+# Worker-only secrets; copy to ignored .dev.vars for optional local real OAuth.
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+ADMIN_GITHUB_ID=
+TURNSTILE_SECRET=
